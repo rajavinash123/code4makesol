@@ -210,7 +210,7 @@ export const Hero = () => {
 
           {/* CTA Buttons */}
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
+            <button   onClick={() => navigate("/price")}
               className="bg-yellow-400 hover:bg-yellow-500 text-black 
                        px-8 py-4 rounded-full font-bold transition 
                        shadow-lg transform hover:scale-105 active:scale-100"
