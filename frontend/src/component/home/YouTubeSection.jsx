@@ -5,19 +5,19 @@ export default function YouTubeSection() {
   // Replace with your actual video IDs and titles
   const videos = [
     {
-      id: 'dQw4w9WgXcQ', // ← example (replace with real ones)
+      id: '3P55wEA2BY0', // ← example (replace with real ones)
       title: 'How to Build a Scalable React App in 2025',
       duration: '14:32',
     },
     {
-      id: '3JluqTohcdE', // ← example
+      id: 'WoUDCkIxq0o', // ← example
       title: 'Mobile App Testing – Full Beginner to Pro Guide',
       duration: '28:45',
     },
     {
-      id: 'fJ8r2r9wH', // ← example – Unity / game dev style
-      title: 'Unity 6 Game Development Tutorial for Beginners',
-      duration: '39:18',
+      id: 'c3iBjMv_jyM', // ← example – Unity / game dev style
+      title: 'Closed testing reject solution',
+      duration: '15sec',
     },
   ];
 
