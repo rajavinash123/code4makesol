@@ -2,9 +2,19 @@
 
 import React, { useState } from 'react';
 import { Eye, EyeOff, LogIn } from 'lucide-react';
+import api from '../api';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthProvider';
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+  const { login } = useAuth();
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-100 px-4 py-12">
@@ -41,16 +51,28 @@ const Signup = () => {
         </div>
 
         {/* Form */}
-        <form className="space-y-6">
+        <form className="space-y-6" onSubmit={async (e) => {
+          e.preventDefault();
+          setLoading(true); setError(null);
+          try {
+            const res = await api.signup({ name, email, password });
+            login(res);
+            navigate('/dashboard');
+          } catch (err) {
+            setError((err && err.message) || 'Signup failed');
+          } finally { setLoading(false); }
+        }}>
 
              {/* name Field */}
           <div className="relative">
             
             <input
-              type="name"
+              type="text"
               id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               className="peer w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder-transparent"
-              placeholder="enter you name"
+              placeholder="enter your name"
               required
             />
             <label
@@ -66,6 +88,8 @@ const Signup = () => {
             <input
               type="email"
               id="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="peer w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder-transparent"
               placeholder="you@example.com"
               required
@@ -83,6 +107,8 @@ const Signup = () => {
             <input
               type={showPassword ? 'text' : 'password'}
               id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               className="peer w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder-transparent pr-12"
               placeholder="••••••••"
               required
@@ -103,12 +129,14 @@ const Signup = () => {
           </div>
 
           {/* Submit Button */}
+          {error && <div className="text-red-600 text-sm">{error}</div>}
           <button
             type="submit"
+            disabled={loading}
             className="w-full bg-black text-white py-3.5 rounded-xl font-semibold hover:bg-gray-900 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-100 flex items-center justify-center gap-2"
           >
             <LogIn size={18} />
-            Create Account
+            {loading ? 'Creating...' : 'Create Account'}
           </button>
         </form>
 

@@ -2,7 +2,7 @@
 
 // export default Home
 import React from 'react'
-import {Hero} from '../component/home/Hero';  
+import Hero from '../component/home/Hero';  
 import TrustSignals from '../component/home/TrustSignals';
 import Services from '../component/home/service';
 import WhyChooseUs from '../component/home/WhyChooseUs';
@@ -13,9 +13,12 @@ import ContactCTA from '../component/home/ContactCTA';
 import {Footer} from '../component/home/Footer';
 
 
+
 const Home = () => {
   return (
     <div>
+      
+   
       <Hero />
       <TrustSignals/>
       <Services/>

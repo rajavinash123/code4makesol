@@ -59,7 +59,7 @@ export const Footer = () => {
                 <li><a href="/" className="hover:text-yellow-400 transition-colors">Home</a></li>
                 <li><a href="/about" className="hover:text-yellow-400 transition-colors">About Us</a></li>
                 <li><a href="/blog" className="hover:text-yellow-400 transition-colors">Blog</a></li>
-                <li><a href="/shop" className="hover:text-yellow-400 transition-colors">Shop</a></li>
+                <li><a href="/cart" className="hover:text-yellow-400 transition-colors">Shop</a></li>
               </ul>
             </div>
              
@@ -67,10 +67,10 @@ export const Footer = () => {
             <div>
               <h3 className="text-lg font-semibold text-yellow-400 mb-5">Services</h3>
               <ul className="space-y-3 text-sm">
-                <li><a href="/services" className="hover:text-yellow-400 transition-colors">App Development</a></li>
-                <li><a href="/testing" className="hover:text-yellow-400 transition-colors">App Testing</a></li>
-                <li><a href="/game-dev" className="hover:text-yellow-400 transition-colors">Game Development</a></li>
-                <li><a href="/bug-fixing" className="hover:text-yellow-400 transition-colors">Bug Fixing & Publish</a></li>
+                <li><a href="/service" className="hover:text-yellow-400 transition-colors">App Development</a></li>
+                <li><a href="/service" className="hover:text-yellow-400 transition-colors">App Testing</a></li>
+                <li><a href="/service" className="hover:text-yellow-400 transition-colors">Game Development</a></li>
+                <li><a href="/service" className="hover:text-yellow-400 transition-colors">Bug Fixing & Publish</a></li>
               </ul>
             </div>
 

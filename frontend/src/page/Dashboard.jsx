@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -10,6 +10,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { useAuth } from '../auth/AuthProvider';
 
 const Dashboard = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -59,10 +60,7 @@ const Dashboard = () => {
             </NavLink>
           ))}
 
-          <button className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-red-600 w-full mt-6">
-            <LogOut size={20} />
-            Logout
-          </button>
+          <LogoutButton />
         </nav>
       </aside>
 
@@ -181,6 +179,20 @@ const ActionButton = ({ text, bg }) => {
       className={`${colors[bg]} p-5 rounded-xl hover:opacity-90 transition`}
     >
       {text}
+    </button>
+  );
+};
+
+const LogoutButton = () => {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  return (
+    <button
+      className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-red-600 w-full mt-6"
+      onClick={() => { logout(); navigate('/login'); }}
+    >
+      <LogOut size={20} />
+      Logout
     </button>
   );
 };
