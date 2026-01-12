@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import api from '../api';
+import { addToCart } from '../utils/cart';
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -34,7 +35,7 @@ const ProductDetails = () => {
             <p className="text-gray-600 mb-6">{product.description}</p>
             <div className="flex justify-center md:justify-start gap-4">
               <button className="px-5 py-2 bg-blue-600 text-white rounded-md shadow hover:bg-blue-700 transition">{product.price} ₹</button>
-              <button className="px-5 py-2 bg-yellow-500 text-white rounded-md shadow hover:bg-yellow-600 transition">Add To Cart</button>
+              <button onClick={()=>{ addToCart(product); alert('Added to cart'); }} className="px-5 py-2 bg-yellow-500 text-white rounded-md shadow hover:bg-yellow-600 transition">Add To Cart</button>
             </div>
           </div>
         </div>

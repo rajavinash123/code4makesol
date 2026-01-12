@@ -9,19 +9,21 @@ import {
   LogOut,
   Menu,
   X,
+  Home,
 } from "lucide-react";
 import { useAuth } from '../auth/AuthProvider';
 
 const Dashboard = () => {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
   const navItems = [
+     { name: "Home", link: "/", icon: Home },
     { name: "Dashboard", link: "/dashboard", icon: LayoutDashboard },
     { name: "My Services", link: "/dashboard/services", icon: Layers },
     { name: "My Orders", link: "/dashboard/orders", icon: ShoppingCart },
     { name: "Support", link: "/dashboard/support", icon: LifeBuoy },
     { name: "Profile", link: "/dashboard/profile", icon: User },
   ];
+
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex bg-gray-100">
@@ -31,7 +33,16 @@ const Dashboard = () => {
         ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 lg:relative`}
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-800">
-          <h2 className="text-xl font-bold text-yellow-400">JSR Dashboard</h2>
+          <h2 className="text-xl font-bold text-yellow-400">
+            
+              <img
+                src="/src/assets/code4makelogo.png"
+                alt="Code4Make"
+                className="w-20 rounded-3xl"
+              />
+            
+            
+            JSR Dashboard</h2>
           <button
             className="lg:hidden"
             onClick={() => setIsSidebarOpen(false)}
@@ -74,46 +85,12 @@ const Dashboard = () => {
           >
             <Menu />
           </button>
-          <h1 className="text-xl font-semibold">
-            Welcome back 👋
-          </h1>
+          <h1 className="text-xl font-semibold">Welcome back 👋</h1>
         </header>
 
-        {/* CONTENT */}
-        <main className="p-6 space-y-8">
-          {/* SUMMARY CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <StatCard title="Total Orders" value="12" />
-            <StatCard title="Active Services" value="3" color="blue" />
-            <StatCard title="Completed" value="7" color="green" />
-            <StatCard title="Pending" value="2" color="yellow" />
-          </div>
-
-          {/* ACTIVE SERVICES */}
-          <div className="bg-white rounded-xl shadow p-6">
-            <h2 className="text-xl font-bold mb-4">My Active Services</h2>
-
-            <ServiceRow
-              title="App Testing (20 Testers)"
-              desc="14 Days • Real Devices"
-              status="In Progress"
-              statusColor="blue"
-            />
-
-            <ServiceRow
-              title="App Publishing"
-              desc="Google Play Store"
-              status="Completed"
-              statusColor="green"
-            />
-          </div>
-
-          {/* QUICK ACTIONS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <ActionButton text="Buy App Testers" bg="black" />
-            <ActionButton text="Submit App for Testing" bg="yellow" />
-            <ActionButton text="Raise Support Ticket" bg="blue" />
-          </div>
+        {/* Outlet for nested dashboard pages */}
+        <main className="p-6">
+          <Outlet />
         </main>
       </div>
 

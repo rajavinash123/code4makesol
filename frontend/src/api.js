@@ -30,5 +30,9 @@ export const signup = (data) => request('/api/auth/signup', { method: 'POST', bo
 export const login = (data) => request('/api/auth/login', { method: 'POST', body: JSON.stringify(data) });
 export const getBlogs = () => request('/api/blogs');
 export const createBlog = (data) => request('/api/blogs', { method: 'POST', body: JSON.stringify(data) });
+export const updateUserRole = (email, role) => request('/api/users/update', { method: 'POST', body: JSON.stringify({ role, email }) });
+export const createOrder = (data) => request('/api/orders', { method: 'POST', body: JSON.stringify(data) });
+export const getMyOrders = () => request('/api/orders/me');
+export const payOrder = (id) => request(`/api/orders/${id}/pay`, { method: 'POST' });
 
-export default { getProducts, getProduct, signup, login, getBlogs, createBlog };
+export default { getProducts, getProduct, signup, login, getBlogs, createBlog, updateUserRole, createOrder, getMyOrders };

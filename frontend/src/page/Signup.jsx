@@ -11,6 +11,8 @@ const Signup = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('user');
+  const [adminCode, setAdminCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -55,9 +57,12 @@ const Signup = () => {
           e.preventDefault();
           setLoading(true); setError(null);
           try {
-            const res = await api.signup({ name, email, password });
+            const payload = { name, email, password };
+            if (role) payload.role = role;
+            if (role === 'admin') payload.adminCode = adminCode;
+            const res = await api.signup(payload);
             login(res);
-            navigate('/dashboard');
+            if (res && res.user && res.user.role === 'admin') navigate('/admin/dashboard'); else navigate('/dashboard');
           } catch (err) {
             setError((err && err.message) || 'Signup failed');
           } finally { setLoading(false); }
@@ -130,6 +135,38 @@ const Signup = () => {
 
           {/* Submit Button */}
           {error && <div className="text-red-600 text-sm">{error}</div>}
+          {/* Role selector (user/admin) */}
+          <div className="flex items-center gap-4">
+            <label className="text-sm text-gray-700">Role:</label>
+            <label className="inline-flex items-center gap-2">
+              <input type="radio" name="role" value="user" checked={role==='user'} onChange={() => setRole('user')} />
+              <span className="text-sm">User</span>
+            </label>
+            <label className="inline-flex items-center gap-2">
+              <input type="radio" name="role" value="admin" checked={role==='admin'} onChange={() => setRole('admin')} />
+              <span className="text-sm">Admin</span>
+            </label>
+          </div>
+
+          {role === 'admin' && (
+            <div className="relative">
+              <input
+                type="password"
+                id="adminCode"
+                value={adminCode}
+                onChange={(e) => setAdminCode(e.target.value)}
+                className="peer w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all placeholder-transparent"
+                placeholder="admin signup code"
+                required
+              />
+              <label
+                htmlFor="adminCode"
+                className="absolute left-4 -top-2.5 px-1 bg-white text-sm text-gray-500 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-black"
+              >
+                Admin signup code
+              </label>
+            </div>
+          )}
           <button
             type="submit"
             disabled={loading}

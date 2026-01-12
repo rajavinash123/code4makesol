@@ -56,7 +56,7 @@ const Login = () => {
           try {
             const res = await api.login({ email, password });
             login(res);
-            navigate('/dashboard');
+            if (res && res.user && res.user.role === 'admin') navigate('/admin/dashboard'); else navigate('/dashboard');
           } catch (err) {
             setError((err && err.message) || 'Login failed');
           } finally { setLoading(false); }

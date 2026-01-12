@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
+import { getCart } from '../../utils/cart';
 
 const Hero = ({
   title = "JSR Services",
@@ -14,10 +15,19 @@ const Hero = ({
 }) => {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(() => getCart().length);
+
+  useEffect(() => {
+    const onStorage = () => setCartCount(getCart().length);
+    const onCustom = (e) => setCartCount((e && e.detail && typeof e.detail.count === 'number') ? e.detail.count : getCart().length);
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('cartUpdated', onCustom);
+    return () => { window.removeEventListener('storage', onStorage); window.removeEventListener('cartUpdated', onCustom); };
+  }, []);
 
   const defaultNavLinks = [
     { name: "Home", path: "/" },
-    { name: "Services", path: "/services" },
+    { name: "Services", path: "/service" },
     { name: "Blog", path: "/blog" },
     { name: "Price", path: "/price" },
   ];
@@ -54,8 +64,9 @@ const Hero = ({
                 to="/products"
                 className="flex items-center gap-2 bg-yellow-400 px-5 py-2 rounded-full font-semibold hover:bg-yellow-500 transition"
               >
-                <ShoppingCart size={16} />
+                <ShoppingCart size={16} className="mr-2" />
                 Products
+                {cartCount > 0 && <span className="ml-3 bg-black text-white px-2 py-1 rounded-full text-xs">{cartCount}</span>}
               </Link>
 
               <button
@@ -144,6 +155,13 @@ const Hero = ({
             className="border-2 border-yellow-400 text-yellow-400 px-8 py-4 rounded-full hover:bg-yellow-400 hover:text-black transition"
           >
             {ctaSecondary.text}
+          </button>
+
+          <button
+            onClick={() => navigate('/dashboard/orders')}
+            className="flex items-center gap-2 border-2 border-gray-900 text-gray-900 px-5 py-3 rounded-full hover:bg-gray-900 hover:text-white transition"
+          >
+            <ShoppingCart /> View Cart
           </button>
         </div>
       </div>
