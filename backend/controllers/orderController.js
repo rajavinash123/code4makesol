@@ -44,4 +44,18 @@ const getAllOrders = async (req, res) => {
   }
 };
 
-module.exports = { createOrder, getOrdersForUser, getAllOrders };
+const payOrder = async (req, res) => {
+  try {
+    const order = await Order.findByPk(req.params.id, { include: [{ model: OrderItem, include: [Product] }] });
+    if (!order) return res.status(404).json({ message: 'Not found' });
+    if (order.userId !== req.user.id) return res.status(403).json({ message: 'Forbidden' });
+    order.status = 'paid';
+    await order.save();
+    res.json(order);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+module.exports = { createOrder, getOrdersForUser, getAllOrders, payOrder };
